@@ -83,7 +83,8 @@ Plus assumptions, open questions (max 5), linked edge cases, and acceptance crit
 | **OpenCode** | `.opencode/skills/sdd/SKILL.md` | `coordinator` (`mode: primary`) + `planner`/`implementer`/`reviewer` (`mode: subagent` + `permissions`) |
 | **Antigravity** | `.agents/rules/*.md`, `.agents/skills/sdd/SKILL.md` | `.agents/agents/{coordinator,planner,implementer,reviewer}.md` |
 
-> Full reference guide (in Spanish): [INSTRUCTIVO.md](INSTRUCTIVO.md)
+> Full reference guide (in Spanish): [INSTRUCTIVO.md](INSTRUCTIVO.md)  
+> Real example output: [examples/001-discount-coupons/](examples/001-discount-coupons/spec.md) (`spec.md` in EARS + `plan.md` + `tasks.md`)
 
 ---
 

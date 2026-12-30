@@ -76,7 +76,8 @@ Devuelve los RF en EARS, supuestos, preguntas abiertas (máx. 5), casos límite 
 | **OpenCode** | `.opencode/skills/sdd/SKILL.md` | `coordinator` (`mode: primary`) + `planner`/`implementer`/`reviewer` (`mode: subagent` + `permissions`) |
 | **Antigravity** | `.agents/rules/*.md`, `.agents/skills/sdd/SKILL.md` | `.agents/agents/{coordinator,planner,implementer,reviewer}.md` |
 
-> Guía completa paso a paso: [INSTRUCTIVO.md](INSTRUCTIVO.md)
+> Guía completa paso a paso: [INSTRUCTIVO.md](INSTRUCTIVO.md)  
+> Ejemplo real completo: [examples/001-discount-coupons/](examples/001-discount-coupons/spec.md) (`spec.md` en EARS + `plan.md` + `tasks.md`)
 
 ---
 
