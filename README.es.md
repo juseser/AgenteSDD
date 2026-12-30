@@ -99,8 +99,9 @@ Si quieres ahorrar tiempo con:
 - **Revisor de PRs por riesgo y contratos** (`pr-reviewer`)
 - **Licencia comercial** para proyectos ilimitados de clientes y equipos
 
-<!-- STORE_LINKS_PLACEHOLDER: Agregar enlaces de Gumroad y Agensi.io al publicar -->
-> **SDD Pro Pack** — Paquete comercial o implementación para equipos: `juseser@gmail.com`
+<!-- STORE_LINKS_PLACEHOLDER: Agregar enlace de Agensi.io al aprobarse -->
+- **Consigue SDD Pro Pack (\$5+):** [Descargar en Gumroad](https://juseser.gumroad.com/l/sdd-pro-pack)
+- **¿Quieres que instale y adapte SDD directamente en tu repo?** [Solicítalo en Fiverr](https://www.fiverr.com/s/7jKvP04) o escribe a `juseser@gmail.com`
 
 ---
 

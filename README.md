@@ -106,8 +106,9 @@ If you want to skip manual setup and get:
 - **Risk-Based PR & Contract Reviewer** (`pr-reviewer` skill)
 - **Commercial License** for unlimited client & team projects + self-contained `.zip` packages
 
-<!-- STORE_LINKS_PLACEHOLDER: Add Gumroad & Agensi.io links here once published -->
-> **SDD Pro Pack** — Commercial bundle & team implementation inquiries: `juseser@gmail.com`
+<!-- STORE_LINKS_PLACEHOLDER: Add Agensi.io link here once approved -->
+- **Get SDD Pro Pack (\$5+):** [Download on Gumroad](https://juseser.gumroad.com/l/sdd-pro-pack)
+- **Want me to set up SDD directly on your repo?** [Book a setup on Fiverr](https://www.fiverr.com/s/7jKvP04) or contact `juseser@gmail.com`
 
 ---
 
