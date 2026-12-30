@@ -40,7 +40,6 @@ otro.** Usa el adaptador correcto.
 - Reviewer: `mode: subagent`; sin `edit`; `shell` solo para tests/estado/diff.
 - Skill: `.opencode/skills/sdd/SKILL.md` con el método, EARS y plantillas.
 - El coordinator invoca con `@planner`, `@implementer`, `@reviewer`.
-- Referencia real: `.opencode/` del CMS.
 
 ## Antigravity
 

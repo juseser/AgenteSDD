@@ -18,7 +18,7 @@
 - EARS es una capacidad independiente (`ears-writer`). El planner lo consume porque la spec
   debe llevar EARS, pero no es el dueño. `knowledge/ears.md` tiene la rúbrica.
 - Antigravity usa `.agents/agents`, `.agents/rules`, `.agents/skills` y `AGENTS.md`.
-- OpenCode se modela con el CMS: coordinator `mode: primary`, planner/implementer/reviewer
+- OpenCode se modela con permisos declarativos: coordinator `mode: primary`, planner/implementer/reviewer
   `mode: subagent` con `permissions`.
 - Cursor usa reglas `.mdc`, subagentes en `.cursor/agents` y coordinator como skill/modo; sin
   `.cursor/commands`.
@@ -34,7 +34,7 @@
 ## Pendiente de verificar
 - Merge en un repo existente: inventario, diff y no sobrescritura.
 - EARS writer: que el agente lo invoque con `/ears-writer` o por descripción.
-- Primera instalación real con el adaptador `claude-code` (`CLAUDE.md`, `.claude/`).
+- Dry-run en Claude Code sobre `passvault` (`/coordinator`, subagentes `planner`/`implementer`/`reviewer`).
 
 ## Pendiente de verificar en Antigravity
 - Nombres exactos de tools (`view_file`, `grep_search`, `replace_file_content`, `run_command`,

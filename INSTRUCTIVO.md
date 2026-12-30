@@ -13,7 +13,7 @@ Se ejecuta desde **Antigravity**: abres esta carpeta y le pides lo que necesitas
 
 ## 1. Cómo se ejecuta
 
-1. Abre `D:\Programacion\Agente SDD` en Antigravity.
+1. Abre la carpeta del repositorio (`AgenteSDD`) en Antigravity.
 2. Escribe una petición como:
 
 ```text
@@ -310,7 +310,7 @@ y sin filas, o mostrar un mensaje claro; la decisión queda para la spec.
 ## 6. Estructura del repo
 
 ```text
-D:\Programacion\Agente SDD\
+AgenteSDD/
 ├── AGENTS.md
 ├── INSTRUCTIVO.md
 ├── README.md
