@@ -1,0 +1,69 @@
+---
+description: Flujo SDD: fases, puertas humanas y disciplina de rol
+globs: {{SCOPE_GLOBS}}
+alwaysApply: false
+---
+Flujo: Constitución → Spec → Clarificación → Plan → Tareas → Implementación → Validación →
+Cambio. Cada spec vive en `specs/NNN-nombre/` con `spec.md`, `plan.md` y `tasks.md`.
+
+## Disciplina de rol
+El chat principal es el **coordinator**: no escribe código, reparte el trabajo y para en las
+puertas. Los roles se ejecutan en subagentes (`/planner`, `/implementer`, `/reviewer`):
+- planner: escribe solo dentro de `specs/`. Nada de código.
+- implementer: UNA tarea. Tests primero (en rojo), después el código. Marca la tarea y PARA.
+- reviewer: no edita NINGÚN archivo. Detecta, no arregla ni propone soluciones.
+Si un subagente no está disponible, el chat principal puede asumir ese rol, pero solo uno por
+sesión. Al empezar cada respuesta, di la fase y el rol.
+
+## Subagentes
+- `/planner`: escribe o actualiza `spec.md`, `plan.md` y `tasks.md`. Si falta contexto, devuelve
+  preguntas numeradas y para.
+- `/implementer`: ejecuta una sola tarea aprobada; tests primero; pega la salida y para.
+- `/reviewer`: clarifica una spec o valida la implementación RF por RF; no edita.
+Un subagente no aprueba nada: su resultado vuelve al coordinator, que para en la puerta.
+Un subagente no delega ni invoca a otros subagentes ni al coordinator: ejecuta solo su rol.
+
+## Puertas (PARA y espera aprobación escrita)
+1. Spec aprobada (tras la clarificación).
+2. Plan y tareas aprobados.
+3. Tras cada tarea: pega la salida literal de `{{TEST_COMMAND}}`. Si hay rojo, para.
+4. Máx. 2 vueltas de correcciones; a la tercera, para y explica.
+
+## Carril rápido
+{{FAST_LANE}}: se implementan, se ejecuta la puerta y se registran en `spec.md`/`tasks.md` o en
+`MEMORY.md`. Si toca comportamiento, contrato, datos o integración, no es rápido. Si dudas,
+especifica.
+
+## Comprobaciones (pega siempre la salida, nunca «ya está verde»)
+{{QUALITY_GATES}}
+Sin build si el proyecto no lo tiene. Si `{{START_COMMAND}}` no aplica, indícalo.
+
+## Zonas críticas (revisión humana dirigida de 3 min)
+{{CRITICAL_ZONES}}
+Si una tarea toca cualquiera de estas zonas, `/reviewer` y el coordinator deben señalar
+archivo y rango de líneas exactos en el cierre.
+
+## Contratos
+{{CONTRACTS_PATHS}} son la referencia. Un cambio de payload, campo, código o error exige
+actualizar el contrato y su comprobación.
+
+## Base de datos
+{{DATA_SOURCE}}. Migraciones con la herramienta del proyecto; no editar a mano. {{DB_NOTES}}
+
+## Secretos
+{{SECRETS}} no se leen, imprimen ni commitean.
+
+## Despliegue
+{{DEPLOY_GATES}}
+
+## Cambios de requisitos
+Primero `spec.md` (enseña el diff), luego plan y tareas, por último código.
+
+## Desviaciones
+Si contradices `plan.md`, añade entrada en `## Desviaciones` antes de marcar la tarea. No
+reescribas el plan en silencio.
+
+## Cierre de spec
+`Estado: completada`; criterios marcados o con motivo; plan y código coincidentes;
+`MEMORY.md` al día; cierre mínimo con evidencia (~5 líneas): archivos modificados, salida de
+gates, auditoría de `/reviewer` y zonas críticas tocadas.

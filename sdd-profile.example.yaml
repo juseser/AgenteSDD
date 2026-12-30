@@ -1,0 +1,69 @@
+# Perfil que el instalador rellena tras descubrir el repo objetivo.
+# Un harness por ejecución: cursor | opencode | antigravity | claude-code.
+
+project:
+  name: mi-proyecto
+  root: .
+  harness: cursor
+  greenfield: false
+
+stack:
+  language: node
+  module: commonjs        # commonjs | esm | typescript
+  framework: vercel-functions
+  ui: false
+  orm: prisma
+  db: postgres
+  runtime: node-22
+
+commands:
+  test: npm test
+  lint: npm run lint
+  format: npm run format:check
+  build: null             # null si no hay build
+  start: npx vercel dev        # local
+  start_prod: null             # producción, si difiere (p. ej. npm run server)
+
+tests:
+  hermetic: node --test tests/*.test.js
+  live: tests/test-*.js
+  note: "Los live requieren credenciales y autorización."
+
+deploy:
+  - vercel: "api/**"
+  - docker: "server/video-worker.js"
+
+secrets:
+  - ".env*"
+  - "docker/mcp-auth/"
+
+critical_zones:
+  - "pagos / webhooks (p. ej. Stripe, firmas, idempotencia)"
+  - "autenticación, sesiones, roles y permisos"
+  - "migraciones, esquema o borrados masivos en base de datos"
+  - "variables de entorno, secretos y despliegue"
+
+no_touch:
+  - "generated/prisma"
+  - "node_modules"
+  - ".vercel"
+
+docs:
+  - "documentation/docs/"
+  - "contracts/"
+
+existing_harness:
+  - ".cursor/mcp.json"
+
+language:
+  code: en
+  docs: es
+
+fast_lane:
+  - docs
+  - comments
+  - formatting
+  - log messages without contract change
+
+ears:
+  language: es

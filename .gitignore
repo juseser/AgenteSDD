@@ -1,0 +1,10 @@
+# Perfiles locales de repositorios objetivo (no versionar)
+profiles/
+
+# Entorno y secretos
+.env
+.env.*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
