@@ -46,10 +46,11 @@ Propón la clasificación y espera aprobación. Si es carril rápido, no crees s
    Máximo 2 vueltas. PARA hasta que el usuario apruebe.
 3. **Plan y tareas:** pide a @planner `plan.md` y `tasks.md`. Enseña un resumen y PARA.
 4. **Implementación:** llama a @implementer UNA vez por tarea, en orden. Tras cada tarea
-   comprueba `{{TEST_COMMAND}}` en verde; si no, para.
-5. **Validación y auditoría (obligatoria antes del «listo»):** pide a @reviewer que valide RF
-   por RF + auditoría de puntos ciegos (seguridad, fugas, errores, race conditions,
-   SQL/regresiones) + zonas críticas tocadas.
+   comprueba `{{TEST_COMMAND}}` en verde; si no, para. **No lances @reviewer tras cada tarea
+   individual**; corre una sola vez al terminar todas las tareas.
+5. **Validación y auditoría (una sola vez al final de la spec, antes del «listo»):** pide a
+   @reviewer que valide RF por RF + auditoría de puntos ciegos (seguridad, fugas, errores,
+   race conditions, SQL/regresiones) + zonas críticas tocadas.
 6. **Correcciones:** si hay CAMBIOS NECESARIOS, vuelve a @implementer y luego a @reviewer.
    Máximo 2 vueltas.
 7. **Cierre mínimo con evidencia (antes de decir «listo para probar»):** entrega SIEMPRE un

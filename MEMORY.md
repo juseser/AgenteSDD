@@ -47,4 +47,5 @@
 - No leer ni imprimir `.env*`; solo nombres de variables.
 - No tocar código, tests, migraciones ni configuración existente de MCP.
 - No dejar placeholders `{{...}}` en el kit generado.
-- Si el target está fuera del workspace, confirmar permisos de escritura.
+- En pago por API, una spec sin tope de RF (p. ej. 72 RF) o lanzar `reviewer` por cada tarea
+  dispara tokens y costo: tope duro de 10–15 RF por spec y 1 solo `reviewer` al final.

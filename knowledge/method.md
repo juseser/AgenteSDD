@@ -63,7 +63,9 @@ spec. Si dudas, especifica.
 
 ## Reglas de oro
 
-- Una spec es una rebanada vertical, no el producto entero.
+- Una spec es una rebanada vertical concisa (**máximo 10–15 RF**), no el producto entero. Si
+  pide más, se parte en 2 specs.
+- El `reviewer` corre **una sola vez al final de la spec**, nunca tras cada tarea individual.
 - Una tarea ≈ un commit revisable.
 - No se ocultan desviaciones: se añaden a `## Desviaciones`.
 - No se firma por el usuario la deuda visual: se marca y se agenda.

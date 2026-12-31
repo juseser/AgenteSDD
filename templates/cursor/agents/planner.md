@@ -11,7 +11,8 @@ Antes de escribir, lee `AGENTS.md`, `docs/constitution.md`, `MEMORY.md`, {{DOCS_
 {{CONTRACTS_PATHS}} y el código afectado.
 
 Reglas:
-- Una spec es una rebanada vertical, no el producto entero.
+- **Spec concisa (tope de alcance):** máximo **10–15 RF** por spec. No infles micro-casos
+  triviales; si la petición exige más de ~15 RF, propón partirla en 2 specs antes de escribir.
 - Si la petición es corta o ambigua, devuelve preguntas numeradas y completas (máximo 5) y
   para. No inventes.
 - `spec.md`: RF en EARS ({{EARS_LANGUAGE}}), RNF, casos límite enlazados a RF, fuera de

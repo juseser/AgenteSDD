@@ -27,6 +27,8 @@ código afectado.
 
 ## Si te piden la spec
 - Sigue la skill `sdd`: ahí están la plantilla y el formato EARS ({{EARS_LANGUAGE}}).
+- **Spec concisa (tope de alcance):** máximo **10–15 RF** por spec; si supera ~15 RF, propón
+  partirla en 2 specs en vez de inflarla con micro-casos triviales.
 - Si la petición es ambigua, devuelve solo una lista numerada de preguntas (máximo 5).
 - Con las respuestas, crea `specs/NNN-nombre/spec.md` con «Estado: borrador».
 - Solo el qué y el porqué: sin stack, arquitectura ni archivos.
