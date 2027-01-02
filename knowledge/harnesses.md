@@ -1,18 +1,18 @@
-# Harnesses: Cursor, OpenCode, Antigravity y Claude Code
+# Harnesses: Cursor, OpenCode, Antigravity, Claude Code y Gemini CLI
 
 ## Regla
 
 El método es común; la implementación cambia. **No copies las plantillas de un harness a
 otro.** Usa el adaptador correcto.
 
-| Pieza | Cursor | OpenCode | Antigravity | Claude Code |
-|---|---|---|---|---|
-| Agente principal | Agent + `/coordinator` como skill/modo | `.opencode/agents/coordinator.md` con `mode: primary` | `.agents/agents/coordinator.md` con `mainAgent: true` | Sesión principal + `/coordinator` como skill (`disable-model-invocation: true`) |
-| Subagentes | `.cursor/agents/*.md` | `.opencode/agents/*.md` con `mode: subagent` + `permissions` | `.agents/agents/*.md` con `subagent: true`, `tools`, `model` | `.claude/agents/*.md` con `tools`, `disallowedTools`, `skills`, `model` |
-| Reglas | `.cursor/rules/*.mdc` (`description`, `globs`, `alwaysApply`) | `AGENTS.md` + `docs/constitution.md` | `AGENTS.md` o `.agents/rules/*.md` (`trigger`) | `CLAUDE.md` (importa `@AGENTS.md`) + `.claude/rules/*.md` (`paths`) |
-| Skills | `.cursor/skills/*/SKILL.md` | `.opencode/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` | `.claude/skills/*/SKILL.md` |
-| MCP | `.cursor/mcp.json` | configuración de OpenCode | `.agents/mcp_config.json` o `~/.gemini/config/mcp_config.json` | `.mcp.json` (raíz o `.claude/.mcp.json`) y `.claude/settings.json` |
-| Permisos | `readonly` (tosco) + prompt | `permissions` en frontmatter (duros) | `tools` + sandbox + `commandExecutionPolicy` | `tools` / `disallowedTools` en subagentes + `.claude/settings.json` |
+| Pieza | Cursor | OpenCode | Antigravity | Claude Code | Gemini CLI |
+|---|---|---|---|---|---|
+| Agente principal | Agent + `/coordinator` como skill/modo | `.opencode/agents/coordinator.md` con `mode: primary` | `.agents/agents/coordinator.md` con `mainAgent: true` | Sesión principal + `/coordinator` como skill (`disable-model-invocation: true`) | Sesión principal + `/coordinator` como custom command (`.gemini/commands/coordinator.toml`) |
+| Subagentes | `.cursor/agents/*.md` | `.opencode/agents/*.md` con `mode: subagent` + `permissions` | `.agents/agents/*.md` con `subagent: true`, `tools`, `model` | `.claude/agents/*.md` con `tools`, `disallowedTools`, `skills`, `model` | `.gemini/agents/*.md` con `name`, `description`, `tools` (invocados con `@nombre`) |
+| Reglas | `.cursor/rules/*.mdc` (`description`, `globs`, `alwaysApply`) | `AGENTS.md` + `docs/constitution.md` | `AGENTS.md` o `.agents/rules/*.md` (`trigger`) | `CLAUDE.md` (importa `@AGENTS.md`) + `.claude/rules/*.md` (`paths`) | `GEMINI.md` (importa `@AGENTS.md`) + `docs/constitution.md` |
+| Skills | `.cursor/skills/*/SKILL.md` | `.opencode/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` | `.claude/skills/*/SKILL.md` | `.gemini/skills/*/SKILL.md` |
+| MCP | `.cursor/mcp.json` | configuración de OpenCode | `.agents/mcp_config.json` o `~/.gemini/config/mcp_config.json` | `.mcp.json` (raíz o `.claude/.mcp.json`) y `.claude/settings.json` | `.gemini/settings.json` (`mcpServers`) |
+| Permisos | `readonly` (tosco) + prompt | `permissions` en frontmatter (duros) | `tools` + sandbox + `commandExecutionPolicy` | `tools` / `disallowedTools` en subagentes + `.claude/settings.json` | `tools` en subagentes + Policy Engine (`.gemini/policy.toml` / `settings.json`) |
 
 ## Cursor
 
@@ -84,6 +84,21 @@ otro.** Usa el adaptador correcto.
   precargada por los subagentes mediante `skills: [sdd]`.
 - MCP y permisos del proyecto: `.mcp.json` (raíz) y `.claude/settings.json` /
   `.claude/settings.local.json`. Presérvalos siempre; nunca los sobrescribas sin diff.
+
+## Gemini CLI
+
+- Instrucciones raíz: `GEMINI.md` en la raíz del proyecto. Importa `@AGENTS.md` para mantener
+  una sola fuente de verdad sin duplicar contenido.
+- Coordinator: custom slash command en `.gemini/commands/coordinator.toml` (`description` +
+  `prompt` usando `{{args}}`), invocado con `/coordinator` en la sesión principal.
+- Subagentes: `.gemini/agents/<nombre>.md` con frontmatter YAML (`name`, `description`,
+  `tools`), invocados con `@planner`, `@implementer` y `@reviewer`:
+  - **Planner:** `tools: [read_file, read_many_files, list_directory, glob, search_file_content, write_file, replace]`. Sin `run_shell_command`; el prompt limita la edición a `specs/`.
+  - **Implementer:** añade `run_shell_command` para ejecutar tests/lint/build; sin delegación.
+  - **Reviewer:** `tools: [read_file, read_many_files, list_directory, glob, search_file_content, run_shell_command]` (estrictamente solo lectura: sin `write_file` ni `replace`).
+- Skill compartida: `.gemini/skills/sdd/SKILL.md` con método, EARS, auditoría y plantillas.
+- Configuración y MCP del proyecto: `.gemini/settings.json` (incluidos `mcpServers` y
+  políticas). Presérvalo siempre; nunca lo sobrescribas sin diff.
 
 ## Capacidades que cambian el kit
 

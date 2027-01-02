@@ -3,7 +3,7 @@
 ## Entradas
 
 - `target_root`: ruta del repo objetivo.
-- `harness`: `cursor`, `opencode`, `antigravity` o `claude-code`.
+- `harness`: `cursor`, `opencode`, `antigravity`, `claude-code` o `gemini-cli`.
 - Si el target no es el workspace, pide permiso y usa rutas absolutas.
 
 ## Detectar harness
@@ -12,8 +12,9 @@
 |---|---|
 | `.cursor/` | Cursor |
 | `.opencode/` | OpenCode |
-| `.agents/`, `GEMINI.md` o `AGENTS.md` con reglas de Antigravity | Antigravity |
+| `.agents/` o `AGENTS.md` con reglas de Antigravity | Antigravity |
 | `.claude/`, `CLAUDE.md` o `.mcp.json` | Claude Code |
+| `.gemini/` o `GEMINI.md` | Gemini CLI |
 
 Si hay varias señales o ninguna, pregunta. No mezcles.
 
@@ -29,6 +30,7 @@ No asumas greenfield. Inventaría y preserva:
 - `.agents/rules`, `.agents/agents`, `.agents/skills`, `.agents/mcp_config.json`.
 - `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules`, `.claude/agents`, `.claude/skills`,
   `.claude/settings.json`, `.claude/settings.local.json`, `.mcp.json`.
+- `GEMINI.md`, `.gemini/agents`, `.gemini/commands`, `.gemini/skills`, `.gemini/settings.json`.
 - Reglas, agentes o skills duplicados de versiones anteriores.
 - `git status`: cambios sin commit; no los toques.
 

@@ -1,10 +1,10 @@
 # MEMORY.md
 
 ## Estado actual
-- Proyecto: instalador SDD para Cursor, OpenCode, Antigravity y Claude Code.
+- Proyecto: instalador SDD para Cursor, OpenCode, Antigravity, Claude Code y Gemini CLI.
 - Ejecuta desde Antigravity: `AGENTS.md` + `.agents/rules` + `.agents/skills/sdd-installer`.
 - Incluye conocimiento común, módulo EARS, discovery/validation, auditoría de puntos ciegos,
-  zonas críticas, cierre mínimo con evidencia y plantillas para los 4 harnesses.
+  zonas críticas, cierre mínimo con evidencia y plantillas para los 5 harnesses.
 
 ## Decisiones
 - Separar **método común** de **adaptadores**: el instalador no copia el kit de Cursor a
@@ -26,6 +26,9 @@
   `.claude/agents/*.md` con `tools`/`disallowedTools` y `skills: [sdd]`, y coordinator como
   skill `/coordinator` (`disable-model-invocation: true`). Preserva `.mcp.json` y
   `.claude/settings*.json`.
+- Gemini CLI usa `GEMINI.md` (`@AGENTS.md`), custom command `.gemini/commands/coordinator.toml`
+  (`/coordinator`), subagentes `.gemini/agents/*.md` (`@planner`, `@implementer`, `@reviewer`
+  con `tools`) y skill `.gemini/skills/sdd/SKILL.md`. Preserva `.gemini/settings.json`.
 - El `reviewer` en todos los harnesses ejecuta auditoría de puntos ciegos (auth/webhooks,
   fugas de credenciales/env, errores/race conditions, N+1/regresiones) y marca zonas críticas
   tocadas (`{{CRITICAL_ZONES}}`); el `coordinator` entrega cierre mínimo con evidencia (~5

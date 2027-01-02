@@ -1,6 +1,6 @@
 ---
 name: sdd-installer
-description: Instala y adapta el kit SDD en un repositorio para Cursor, OpenCode, Antigravity o Claude Code. Úsala cuando el usuario pida implementar SDD en un proyecto.
+description: Instala y adapta el kit SDD en un repositorio para Cursor, OpenCode, Antigravity, Claude Code o Gemini CLI. Úsala cuando el usuario pida implementar SDD en un proyecto.
 ---
 
 # SDD Installer
@@ -8,7 +8,7 @@ description: Instala y adapta el kit SDD en un repositorio para Cursor, OpenCode
 ## Cuándo se usa
 
 Cuando el usuario diga «implementa SDD para este proyecto en
-Cursor/OpenCode/Antigravity/Claude Code» o «instala la metodología SDD en este repo».
+Cursor/OpenCode/Antigravity/Claude Code/Gemini CLI» o «instala la metodología SDD en este repo».
 
 Si el usuario pide **redactar un requerimiento en EARS**, usa la skill `ears-writer` y para.
 No crees spec, plan ni tareas salvo que también lo pida.
@@ -16,7 +16,7 @@ No crees spec, plan ni tareas salvo que también lo pida.
 ## Entradas
 
 - `target_root`: ruta del repo objetivo (si no es el workspace, pídela).
-- `harness`: `cursor`, `opencode`, `antigravity` o `claude-code`.
+- `harness`: `cursor`, `opencode`, `antigravity`, `claude-code` o `gemini-cli`.
 - Si faltan, pregúntalas antes de tocar nada.
 
 ## Procedimiento
@@ -38,7 +38,9 @@ No crees spec, plan ni tareas salvo que también lo pida.
    archivos. **PARA** y espera aprobación.
 5. Genera: `templates/common/*` + `templates/<harness>/*` en `<target_root>`. En
    `claude-code`, coloca `CLAUDE.md` en `<target_root>/CLAUDE.md` y el resto bajo
-   `<target_root>/.claude/` (`rules/`, `agents/`, `skills/`).
+   `<target_root>/.claude/` (`rules/`, `agents/`, `skills/`). En `gemini-cli`, coloca
+   `GEMINI.md` en `<target_root>/GEMINI.md` y el resto bajo `<target_root>/.gemini/`
+   (`commands/`, `agents/`, `skills/`), preservando `{{args}}` en `coordinator.toml`.
 6. Sustituye todos los placeholders (incluyendo `{{CRITICAL_ZONES}}` y, en `claude-code`,
    `{{SCOPE_GLOBS_YAML}}` como lista YAML indentada). Si `greenfield: true`, rellena
    `{{SCAFFOLD_NOTE}}` con la nota de scaffold; si el repo ya existe, déjala vacía. No debe
@@ -64,4 +66,4 @@ No crees spec, plan ni tareas salvo que también lo pida.
 - `knowledge/discovery.md` — qué inspeccionar.
 - `knowledge/validation.md` — cómo comprobar el kit.
 - `templates/common/`, `templates/cursor/`, `templates/opencode/`, `templates/antigravity/`,
-  `templates/claude-code/`.
+  `templates/claude-code/`, `templates/gemini-cli/`.

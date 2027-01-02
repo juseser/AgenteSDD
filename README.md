@@ -3,7 +3,7 @@
 # Agente SDD — Multi-Harness Spec-Driven Development Installer
 
 **Stop AI coding agents from hallucinating, breaking contracts, or drifting out of scope.**  
-Install a complete **Spec-Driven Development (SDD)** methodology into any new or existing repository for **Cursor**, **Claude Code**, **OpenCode**, and **Antigravity**.
+Install a complete **Spec-Driven Development (SDD)** methodology into any new or existing repository for **Cursor**, **Claude Code**, **OpenCode**, **Antigravity**, and **Gemini CLI**.
 
 [![English](https://img.shields.io/badge/Lang-English-2563EB?style=for-the-badge)](README.md)
 [![Español](https://img.shields.io/badge/Idioma-Español-0F766E?style=for-the-badge)](README.es.md)
@@ -13,6 +13,7 @@ Install a complete **Spec-Driven Development (SDD)** methodology into any new or
 ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)
 ![OpenCode](https://img.shields.io/badge/OpenCode-18181B?style=flat-square&logoColor=white)
 ![Antigravity](https://img.shields.io/badge/Antigravity-4285F4?style=flat-square&logo=google&logoColor=white)
+![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 ![EARS Syntax](https://img.shields.io/badge/Requirements-EARS-7C3AED?style=flat-square)
 
 </div>
@@ -53,7 +54,7 @@ flowchart LR
    ```text
    Implement SDD for /path/to/your-repo in Cursor.
    ```
-   *(Replace `Cursor` with `Claude Code`, `OpenCode`, or `Antigravity`.)*
+   *(Replace `Cursor` with `Claude Code`, `OpenCode`, `Antigravity`, or `Gemini CLI`.)*
 3. Review the discovered `sdd-profile.yaml`, existing-file inventory, and proposed tree.
 4. Approve. The installer generates the adapted kit, replaces every placeholder, and validates `git status`.
 
@@ -82,6 +83,7 @@ Plus assumptions, open questions (max 5), linked edge cases, and acceptance crit
 | **Claude Code** | `CLAUDE.md` (`@AGENTS.md`), `.claude/rules/*.md` (`paths:`) | `/coordinator` & `sdd` skills + `.claude/agents/*.md` with `tools`/`disallowedTools` |
 | **OpenCode** | `.opencode/skills/sdd/SKILL.md` | `coordinator` (`mode: primary`) + `planner`/`implementer`/`reviewer` (`mode: subagent` + `permissions`) |
 | **Antigravity** | `.agents/rules/*.md`, `.agents/skills/sdd/SKILL.md` | `.agents/agents/{coordinator,planner,implementer,reviewer}.md` |
+| **Gemini CLI** | `GEMINI.md` (`@AGENTS.md`), `.gemini/skills/sdd/SKILL.md` | `/coordinator` command (`.gemini/commands/coordinator.toml`) + `@planner`, `@implementer`, `@reviewer` agents |
 
 > Full reference guide (in Spanish): [INSTRUCTIVO.md](INSTRUCTIVO.md)  
 > Real example output: [examples/001-discount-coupons/](examples/001-discount-coupons/spec.md) (`spec.md` in EARS + `plan.md` + `tasks.md`)
@@ -128,7 +130,7 @@ If you want to skip manual setup and get:
 │       ├── sdd-installer/SKILL.md
 │       └── ears-writer/SKILL.md
 ├── knowledge/                          # Method, EARS rubric, harnesses, discovery, validation
-└── templates/                          # common, cursor, claude-code, opencode, antigravity
+└── templates/                          # common, cursor, claude-code, opencode, antigravity, gemini-cli
 ```
 
 ---

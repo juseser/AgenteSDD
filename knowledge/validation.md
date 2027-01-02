@@ -70,6 +70,20 @@
 - [ ] El coordinator se invoca con `/coordinator` en la sesión principal y delega en
       `planner`, `implementer` y `reviewer`.
 
+## Gemini CLI
+
+- [ ] `GEMINI.md` existe e importa `@AGENTS.md` sin duplicarlo (o se hizo merge aprobado si
+      ya existía).
+- [ ] `.gemini/commands/coordinator.toml` existe con `description`, `prompt` y `{{args}}`
+      intacto (no sustituir `{{args}}`, es variable nativa de Gemini CLI).
+- [ ] `.gemini/agents/{planner,implementer,reviewer}.md` existen con `name`, `description` y
+      `tools` coherentes.
+- [ ] Planner no tiene `run_shell_command`; reviewer no tiene `write_file` ni `replace`.
+- [ ] `.gemini/skills/sdd/SKILL.md` existe.
+- [ ] `.gemini/settings.json` previo (y `mcpServers`) se preservó intacto.
+- [ ] El coordinator se invoca con `/coordinator` en la sesión principal y delega en
+      `@planner`, `@implementer` y `@reviewer`.
+
 ## EARS (si el usuario pidió redactar requerimientos)
 
 - [ ] Cada RF es atómico: un comportamiento por RF.
